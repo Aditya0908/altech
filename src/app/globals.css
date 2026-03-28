@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ===== ALTECH Design Tokens ===== */
+@theme inline {
+  --color-black: #000000;
+  --color-charcoal: #0a0a0a;
+  --color-orange: #FF3E00;
+  --color-green: #00FF41;
+  --color-grid: rgba(255, 255, 255, 0.03);
+  --color-grid-strong: rgba(255, 255, 255, 0.06);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+  --color-text-primary: #ededed;
+  --color-text-secondary: rgba(255, 255, 255, 0.5);
+  --color-text-dim: rgba(255, 255, 255, 0.25);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===== Base ===== */
+* {
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #000000;
+}
+
+body {
+  background: #000000;
+  color: #ededed;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #FF3E00;
+  color: #000000;
+}
+
+/* ===== Grid Paper Background ===== */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size:
+    20px 20px,
+    20px 20px,
+    100px 100px,
+    100px 100px;
+}
+
+/* ===== Scanning Line Animation ===== */
+@keyframes scan {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.15), transparent);
+  z-index: 100;
+  pointer-events: none;
+  animation: scan 8s linear infinite;
+}
+
+/* ===== Glitch Effect ===== */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 2px); }
+  40% { clip-path: inset(40% 0 40% 0); transform: translate(4px, -2px); }
+  60% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 4px); }
+  80% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -4px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(10% 0 70% 0); transform: translate(3px, -1px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-3px, 1px); }
+  60% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -3px); }
+  80% { clip-path: inset(70% 0 10% 0); transform: translate(-1px, 3px); }
+}
+
+.glitch-active {
+  position: relative;
+}
+
+.glitch-active::before,
+.glitch-active::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-active::before {
+  color: #FF3E00;
+  animation: glitch-1 0.3s infinite linear alternate-reverse;
+  z-index: -1;
+}
+
+.glitch-active::after {
+  color: #00FF41;
+  animation: glitch-2 0.3s infinite linear alternate-reverse;
+  z-index: -1;
+}
+
+/* ===== Energize Line ===== */
+@keyframes energize {
+  0% { height: 0; opacity: 0; }
+  50% { opacity: 1; }
+  100% { height: 100%; opacity: 1; }
+}
+
+/* ===== Monospaced Labels ===== */
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ===== Data Highlight ===== */
+.data-green {
+  color: #00FF41;
+  font-family: var(--font-mono), monospace;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+.data-orange {
+  color: #FF3E00;
+  font-family: var(--font-mono), monospace;
+  text-shadow: 0 0 10px rgba(255, 62, 0, 0.3);
+}
+
+/* ===== Crosshair Cursor ===== */
+.crosshair-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF3E00;
+}
+
+/* ===== Mobile cursor restore ===== */
+@media (max-width: 768px) {
+  * {
+    cursor: auto !important;
+  }
+}
